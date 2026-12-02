@@ -238,10 +238,12 @@ fn packed_memory_forms_enforce_alignment_and_scalar_forms_report_bad_addresses()
 
 #[test]
 fn unsupported_and_misencoded_forms_are_refused() {
-    // VEX.256 RCPPS and misprefixed legacy forms are not registered. They must
-    // not silently execute as the supported scalar or packed legacy forms.
+    // A VEX.256 RCPPS with a reserved VEX.vvvv (not 1111b) and misprefixed
+    // legacy forms are not registered. They must not silently execute as the
+    // supported VEX or legacy forms. (VEX RCPPS itself is registered since
+    // 8db37066, so the well-formed `vrcpps ymm1, ymm3` is no longer refused.)
     for code in [
-        &[0xC5, 0xFC, 0x53, 0xCB][..],
+        &[0xC5, 0xF4, 0x53, 0xCB][..],
         &[0x66, 0x0F, 0x53, 0xD9][..],
         &[0xF2, 0x0F, 0x52, 0xD9][..],
     ] {
