@@ -169,6 +169,8 @@ exact revision and known limitations.
 
 ### Fixed
 
+- Restore the workspace formatting and clippy gates on `main` after the Rust 1.100 toolchain upgrade. Apply the compiler-suggested `needless_borrow`, `collapsible_if`, `manual_div_ceil`, `chunks_exact_to_as_chunks` and `useless_vec` corrections, move the `xasync` unit-test module below the implementation it tests, and run `rustfmt` over the eleven files whose formatting had drifted. One `needless_range_loop` exemption remains on the ignored native-publication benchmark because a single sample index intentionally feeds two mode arrays. No behaviour, API or test-expectation changes (#2465).
+
 - Restore the registered EXE TLS cleanup callback before normal CRT exit handlers.
 
 - Restore MSVC ios_base cleanup and wide stream state bindings to existing handlers.

@@ -1027,7 +1027,11 @@ pub fn xtask_queue_get_current_process(
     context: &mut ServiceContext<'_>,
     output: u64,
 ) -> Result<bool, ExitReason> {
-    let mut queues = context.state.gdk_queues.lock().expect("GDK queue handle table");
+    let mut queues = context
+        .state
+        .gdk_queues
+        .lock()
+        .expect("GDK queue handle table");
     Ok(queues.get_process_queue(output, context.memory))
 }
 
